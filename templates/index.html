@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Search & Recommendation System - Powered by Sentence-BERT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .header .nav-links {
+            margin-top: 1rem;
+        }
+
+        .header .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .header .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .search-btn,
+        .clear-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .clear-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .clear-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .status {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        .status.loading {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status.error {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .status.success {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .status.warning {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        /* Трехколоночная раскладка */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            min-height: 70vh;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            max-height: 80vh;
+            overflow: hidden;
+        }
+
+        .panel-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* Стили для карточек статей */
+        .article-card {
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
+        }
+
+        .article-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .article-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+        }
+
+        .article-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .article-preview {
+            color: #666;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        .similarity-score {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        /* Rating stars */
+        .rating-stars {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            cursor: pointer;
+            color: #ddd;
+            font-size: 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .star:hover,
+        .star.active {
+            color: #ffc107;
+        }
+
+        /* Стили для полной статьи */
+        .article-full {
+            line-height: 1.7;
+        }
+
+        .article-full h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+
+        .article-full .content {
+            text-align: justify;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .article-actions {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .action-btn.favorite {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+        }
+
+        .action-btn.recommend {
+            background: linear-gradient(45deg, #6f42c1, #5a32a0);
+        }
+
+        .feedback-section {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .feedback-section h4 {
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .feedback-rating {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feedback-rating .star {
+            font-size: 1.2rem;
+        }
+
+        .feedback-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-btn:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 2rem 1rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Индикатор активной панели */
+        .panel.active {
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto auto;
+            }
+
+            #recommendationsPanel {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* Скроллбар */
+        .panel-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .panel-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .panel-content::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .panel-content::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Intelligent News Discovery</h1>
+            <p>Advanced Semantic Search & AI-Powered Recommendations using Sentence-BERT</p>
+            <div class="nav-links">
+                <a href="/">🏠 Main</a>
+                <a href="/metrics">📊 Metrics</a>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search for news using semantic understanding... (e.g., 'European politics', 'Economic growth', 'Sports achievements')" />
+                <button onclick="searchArticles()" class="search-btn">🔍 Search</button>
+                <button onclick="clearAll()" class="clear-btn">Clear All</button>
+            </div>
+            <div id="status" class="status" style="display: none;"></div>
+        </div>
+
+        <div class="main-content">
+            <!-- Панель 1: Результаты поиска -->
+            <div class="panel" id="searchPanel">
+                <div class="panel-title">
+                    🔍 Search Results
+                    <span id="searchCount" style="font-size: 0.8rem; color: #666; font-weight: normal;"></span>
+                </div>
+                <div class="panel-content" id="searchResults">
+                    <div class="empty-state">
+                        <h3>Start your search</h3>
+                        <p>Enter keywords to find relevant articles using semantic understanding</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель 2: Полный текст выбранной статьи -->
+            <div class="panel" id="articlePanel">
+                <div class="panel-title">
+                    📖 Selected Article
+                </div>
+                <div class="panel-content" id="articleDetail">
+                    <div class="empty-state">
+                        <h3>Select an article</h3>
+                        <p>Click on any article from search results to read the full content and get recommendations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель 3: Рекомендации на основе выбранной статьи -->
+            <div class="panel" id="recommendationsPanel">
+                <div class="panel-title">
+                    💡 Similar Articles
+                    <span id="recCount" style="font-size: 0.8rem; color: #666; font-weight: normal;"></span>
+                </div>
+                <div class="panel-content" id="recommendationResults">
+                    <div class="empty-state">
+                        <h3>AI Recommendations</h3>
+                        <p>Select an article to see similar content based on semantic analysis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let searchResults = [];
+        let currentSelectedArticle = null;
+        let currentRecommendations = [];
+        let favorites = [];
+        let sessionId = generateSessionId();
+
+        // API конфигурация
+        const API_BASE = 'http://localhost:5001';
+
+        // Обработчик нажатия Enter в поле поиска
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                searchArticles();
+            }
+        });
+
+        // Генерация ID сессии
+        function generateSessionId() {
+            return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Утилитарные функции
+        async function apiCall(endpoint, options = {}) {
+            try {
+                console.log('Making API call to:', API_BASE + endpoint);
+                const response = await fetch(API_BASE + endpoint, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    ...options
+                });
+
+                console.log('Response status:', response.status);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log('Response data:', data);
+                return data;
+            } catch (error) {
+                console.error('API call failed:', error);
+                throw error;
+            }
+        }
+
+        function showStatus(message, type = 'loading') {
+            const status = document.getElementById('status');
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+
+            if (type === 'loading') {
+                status.innerHTML = `<div class="loading-spinner"></div><p>${message}</p>`;
+            } else {
+                status.textContent = message;
+            }
+
+            if (type !== 'loading') {
+                setTimeout(() => {
+                    status.style.display = 'none';
+                }, 4000);
+            }
+        }
+
+        // Функции рейтинга
+        function createRatingStars(containerId, currentRating = 0, onRate = null) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            for (let i = 1; i <= 5; i++) {
+                const star = document.createElement('span');
+                star.className = 'star';
+                star.innerHTML = '★';
+                star.onclick = () => {
+                    if (onRate) {
+                        onRate(i);
+                    }
+                    updateStars(containerId, i);
+                };
+
+                if (i <= currentRating) {
+                    star.classList.add('active');
+                }
+
+                container.appendChild(star);
+            }
+        }
+
+        function updateStars(containerId, rating) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const stars = container.querySelectorAll('.star');
+
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Функция отправки обратной связи
+        async function submitFeedback(itemId, feedbackType, rating) {
+            try {
+                await apiCall('/api/feedback', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        item_id: itemId,
+                        type: feedbackType,
+                        rating: rating
+                    })
+                });
+
+                showStatus('Thank you for your feedback!', 'success');
+            } catch (error) {
+                console.error('Feedback submission failed:', error);
+                showStatus('Failed to submit feedback', 'error');
+            }
+        }
+
+        // Основная функция поиска
+        async function searchArticles() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) {
+                showStatus('Please enter a search query', 'error');
+                return;
+            }
+
+            console.log('Starting search for:', query);
+            showStatus('Performing semantic search...', 'loading');
+
+            try {
+                const data = await apiCall('/api/search', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        query: query,
+                        session_id: sessionId
+                    })
+                });
+
+                searchResults = data.results || [];
+                sessionId = data.session_id || sessionId;
+
+                console.log('Search results:', searchResults);
+
+                displaySearchResults(searchResults);
+
+                if (data.status === 'demo_mode') {
+                    showStatus('Working in demo mode - install czech_news.parquet for full functionality', 'warning');
+                } else {
+                    showStatus(`Found ${searchResults.length} semantically relevant articles`, 'success');
+                }
+
+                // Сбрасываем выбранную статью и рекомендации
+                clearSelectedArticle();
+
+            } catch (error) {
+                console.error('Search error:', error);
+                showStatus(`Search failed: ${error.message}`, 'error');
+            }
+        }
+
+        function displaySearchResults(results) {
+            const container = document.getElementById('searchResults');
+            const countElement = document.getElementById('searchCount');
+
+            countElement.textContent = results.length > 0 ? `(${results.length} found)` : '';
+
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No results found</h3>
+                        <p>Try different keywords or check your spelling</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = results.map((article, idx) => `
+                <div class="article-card" onclick="selectSearchResult(${idx})" data-index="${idx}">
+                    <div class="rating-stars" id="search-rating-${idx}"></div>
+                    <div class="article-title">${escapeHtml(article.title || 'Untitled')}</div>
+                    <div class="article-preview">${escapeHtml(article.content || 'No content available')}</div>
+                    <div class="article-meta">
+                        <span>📅 ${article.date || 'Unknown date'}</span>
+                        <span class="similarity-score">${(article.similarity || 0).toFixed(3)}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Создаем рейтинги для каждой статьи
+            results.forEach((article, idx) => {
+                setTimeout(() => {
+                    createRatingStars(`search-rating-${idx}`, 0, (rating) => {
+                        submitFeedback(article.index, 'search', rating);
+                    });
+                }, 100);
+            });
+        }
+
+        // Функция для безопасного экранирования HTML
+        function escapeHtml(unsafe) {
+            if (typeof unsafe !== 'string') return '';
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Функции выбора статьи
+        async function selectSearchResult(resultIndex) {
+            try {
+                const article = searchResults[resultIndex];
+                if (!article) return;
+
+                console.log('Selecting article:', article);
+
+                // Обновляем визуальное выделение
+                document.querySelectorAll('#searchResults .article-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+
+                const selectedCard = document.querySelector(`#searchResults [data-index="${resultIndex}"]`);
+                if (selectedCard) {
+                    selectedCard.classList.add('selected');
+                }
+
+                // Отображаем полную статью
+                await displayFullArticle(article);
+
+                // Получаем рекомендации
+                await getRecommendations(article.index);
+
+            } catch (error) {
+                console.error('Error selecting article:', error);
+                showStatus('Error loading article', 'error');
+            }
+        }
+
+        async function displayFullArticle(article) {
+            try {
+                currentSelectedArticle = article;
+                const container = document.getElementById('articleDetail');
+                const isFavorite = favorites.includes(article.index);
+
+                container.innerHTML = `
+                    <div class="article-full">
+                        <h2>${escapeHtml(article.title || 'Untitled')}</h2>
+                        <div class="article-meta" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0;">
+                            <span>📅 ${article.date || 'Unknown date'}</span>
+                            ${article.similarity ? `<span style="margin-left: 1rem;">🎯 Relevance: ${(article.similarity).toFixed(3)}</span>` : ''}
+                        </div>
+                        <div class="content">${escapeHtml(article.fullContent || article.content || 'No content available')}</div>
+                        <div class="article-actions">
+                            <button class="action-btn ${isFavorite ? 'favorite' : ''}" onclick="toggleFavorite(${article.index})">
+                                ${isFavorite ? '❤️ Remove from Favorites' : '🤍 Add to Favorites'}
+                            </button>
+                            <button class="action-btn recommend" onclick="getRecommendations(${article.index})">
+                                🔄 Refresh Similar
+                            </button>
+                        </div>
+                        <div class="feedback-section">
+                            <h4>📝 How relevant was this article?</h4>
+                            <div class="feedback-rating" id="article-feedback-rating"></div>
+                            <button class="feedback-btn" onclick="submitArticleFeedback()">Submit Feedback</button>
+                        </div>
+                    </div>
+                `;
+
+                // Создаем рейтинг для статьи
+                setTimeout(() => {
+                    createRatingStars('article-feedback-rating', 0);
+                }, 100);
+
+                // Делаем панель активной
+                document.getElementById('articlePanel').classList.add('active');
+                setTimeout(() => {
+                    document.getElementById('articlePanel').classList.remove('active');
+                }, 2000);
+
+            } catch (error) {
+                console.error('Error displaying full article:', error);
+                showStatus('Error displaying article', 'error');
+            }
+        }
+
+        function submitArticleFeedback() {
+            const ratingContainer = document.getElementById('article-feedback-rating');
+            if (!ratingContainer) return;
+
+            const activeStars = ratingContainer.querySelectorAll('.star.active');
+            const rating = activeStars.length;
+
+            if (rating > 0 && currentSelectedArticle) {
+                submitFeedback(currentSelectedArticle.index, 'search', rating);
+            } else {
+                showStatus('Please select a rating first', 'warning');
+            }
+        }
+
+        // Функции рекомендаций
+        async function getRecommendations(articleIndex) {
+            try {
+                showStatus('Finding similar articles using AI...', 'loading');
+
+                const data = await apiCall(`/api/recommend/${articleIndex}`);
+
+                currentRecommendations = data.recommendations || [];
+                displayRecommendations(currentRecommendations);
+
+                if (data.status === 'demo_mode') {
+                    showStatus('Showing demo recommendations', 'warning');
+                } else {
+                    showStatus(`Found ${currentRecommendations.length} similar articles`, 'success');
+                }
+
+            } catch (error) {
+                console.error('Recommendation error:', error);
+                showStatus('Failed to get recommendations', 'error');
+            }
+        }
+
+        function displayRecommendations(recommendations) {
+            const container = document.getElementById('recommendationResults');
+            const countElement = document.getElementById('recCount');
+
+            countElement.textContent = recommendations.length > 0 ? `(${recommendations.length} similar)` : '';
+
+            if (recommendations.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No similar articles</h3>
+                        <p>Try selecting a different article</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = recommendations.map((article, idx) => `
+                <div class="article-card" onclick="selectRecommendation(${idx})">
+                    <div class="rating-stars" id="rec-rating-${idx}"></div>
+                    <div class="article-title">${escapeHtml(article.title || 'Untitled')}</div>
+                    <div class="article-preview">${escapeHtml(article.content || 'No content available')}</div>
+                    <div class="article-meta">
+                        <span>📅 ${article.date || 'Unknown date'}</span>
+                        <span class="similarity-score">${(article.similarity || 0).toFixed(3)}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Создаем рейтинги для каждой рекомендации
+            recommendations.forEach((article, idx) => {
+                setTimeout(() => {
+                    createRatingStars(`rec-rating-${idx}`, 0, (rating) => {
+                        submitFeedback(article.index, 'recommendation', rating);
+                    });
+                }, 100);
+            });
+
+            // Делаем панель активной
+            document.getElementById('recommendationsPanel').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('recommendationsPanel').classList.remove('active');
+            }, 2000);
+        }
+
+        async function selectRecommendation(recIndex) {
+            try {
+                const article = currentRecommendations[recIndex];
+                if (!article) return;
+
+                // Отображаем полную статью из рекомендаций
+                await displayFullArticle(article);
+
+                // Получаем новые рекомендации для этой статьи
+                await getRecommendations(article.index);
+
+            } catch (error) {
+                console.error('Error selecting recommendation:', error);
+                showStatus('Error loading recommended article', 'error');
+            }
+        }
+
+        // Функции избранного
+        function toggleFavorite(index) {
+            const favoriteIndex = favorites.indexOf(index);
+
+            if (favoriteIndex > -1) {
+                favorites.splice(favoriteIndex, 1);
+            } else {
+                favorites.push(index);
+            }
+
+            // Обновляем отображение если статья сейчас выбрана
+            if (currentSelectedArticle && currentSelectedArticle.index === index) {
+                displayFullArticle(currentSelectedArticle);
+            }
+        }
+
+        // Функции очистки
+        function clearSelectedArticle() {
+            currentSelectedArticle = null;
+            document.getElementById('articleDetail').innerHTML = `
+                <div class="empty-state">
+                    <h3>Select an article</h3>
+                    <p>Click on any article from search results to read the full content and get recommendations</p>
+                </div>
+            `;
+
+            // Очищаем рекомендации
+            currentRecommendations = [];
+            document.getElementById('recommendationResults').innerHTML = `
+                <div class="empty-state">
+                    <h3>AI Recommendations</h3>
+                    <p>Select an article to see similar content based on semantic analysis</p>
+                </div>
+            `;
+            document.getElementById('recCount').textContent = '';
+        }
+
+        function clearAll() {
+            document.getElementById('searchInput').value = '';
+            searchResults = [];
+
+            document.getElementById('searchResults').innerHTML = `
+                <div class="empty-state">
+                    <h3>Start your search</h3>
+                    <p>Enter keywords to find relevant articles using semantic understanding</p>
+                </div>
+            `;
+            document.getElementById('searchCount').textContent = '';
+
+            clearSelectedArticle();
+            document.getElementById('status').style.display = 'none';
+        }
+
+        // Проверка состояния системы при загрузке
+        async function checkSystemStatus() {
+            try {
+                const data = await apiCall('/api/status');
+                console.log('System status:', data);
+
+                if (data.status === 'demo_mode') {
+                    showStatus('System running in demo mode - limited functionality available', 'warning');
+                } else if (data.status === 'ready') {
+                    showStatus(`System ready with ${data.articles_count} articles`, 'success');
+                } else {
+                    showStatus('System status unknown', 'warning');
+                }
+
+            } catch (error) {
+                console.error('Failed to check system status:', error);
+                showStatus('Unable to connect to server. Please check if the server is running.', 'error');
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        window.addEventListener('load', function () {
+            console.log('Page loaded, checking system status...');
+            checkSystemStatus();
+        });
+
+        // Обработчик ошибок для неперехваченных исключений
+        window.addEventListener('error', function (e) {
+            console.error('Unhandled error:', e.error);
+            showStatus('An unexpected error occurred', 'error');
+        });
+    </script>
+</body>
+
+</html>

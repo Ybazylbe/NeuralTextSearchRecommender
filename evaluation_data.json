@@ -1,0 +1,2150 @@
+{
+  "search_logs": [
+    {
+      "timestamp": "2025-08-10T03:05:24.926950",
+      "query": "movie",
+      "results_count": 10,
+      "response_time": 1.9869983196258545,
+      "results": [
+        {
+          "index": 591,
+          "similarity": 0.5253774523735046
+        },
+        {
+          "index": 212,
+          "similarity": 0.5221129655838013
+        },
+        {
+          "index": 763,
+          "similarity": 0.5032120943069458
+        },
+        {
+          "index": 268,
+          "similarity": 0.4980989992618561
+        },
+        {
+          "index": 807,
+          "similarity": 0.4918152689933777
+        },
+        {
+          "index": 547,
+          "similarity": 0.4832538366317749
+        },
+        {
+          "index": 575,
+          "similarity": 0.48093825578689575
+        },
+        {
+          "index": 445,
+          "similarity": 0.47426068782806396
+        },
+        {
+          "index": 460,
+          "similarity": 0.4659186005592346
+        },
+        {
+          "index": 640,
+          "similarity": 0.45250406861305237
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:06:51.943402",
+      "query": "kino",
+      "results_count": 10,
+      "response_time": 0.15897417068481445,
+      "results": [
+        {
+          "index": 591,
+          "similarity": 0.5661108493804932
+        },
+        {
+          "index": 575,
+          "similarity": 0.49184924364089966
+        },
+        {
+          "index": 763,
+          "similarity": 0.4895403981208801
+        },
+        {
+          "index": 268,
+          "similarity": 0.48881855607032776
+        },
+        {
+          "index": 445,
+          "similarity": 0.4834228754043579
+        },
+        {
+          "index": 460,
+          "similarity": 0.467759907245636
+        },
+        {
+          "index": 807,
+          "similarity": 0.4664306044578552
+        },
+        {
+          "index": 640,
+          "similarity": 0.46254950761795044
+        },
+        {
+          "index": 355,
+          "similarity": 0.45869505405426025
+        },
+        {
+          "index": 212,
+          "similarity": 0.4541679918766022
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:07:04.066526",
+      "query": "zabavy",
+      "results_count": 10,
+      "response_time": 0.3059985637664795,
+      "results": [
+        {
+          "index": 625,
+          "similarity": 0.590510904788971
+        },
+        {
+          "index": 164,
+          "similarity": 0.5655942559242249
+        },
+        {
+          "index": 223,
+          "similarity": 0.49944397807121277
+        },
+        {
+          "index": 363,
+          "similarity": 0.4973812699317932
+        },
+        {
+          "index": 833,
+          "similarity": 0.4960136413574219
+        },
+        {
+          "index": 687,
+          "similarity": 0.48766398429870605
+        },
+        {
+          "index": 664,
+          "similarity": 0.4808255732059479
+        },
+        {
+          "index": 659,
+          "similarity": 0.4669259190559387
+        },
+        {
+          "index": 977,
+          "similarity": 0.4618786871433258
+        },
+        {
+          "index": 226,
+          "similarity": 0.4571349620819092
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:08:22.851511",
+      "query": "politics",
+      "results_count": 10,
+      "response_time": 0.2759726047515869,
+      "results": [
+        {
+          "index": 504,
+          "similarity": 0.6112396121025085
+        },
+        {
+          "index": 81,
+          "similarity": 0.5975354909896851
+        },
+        {
+          "index": 334,
+          "similarity": 0.5519084930419922
+        },
+        {
+          "index": 762,
+          "similarity": 0.5386036038398743
+        },
+        {
+          "index": 7,
+          "similarity": 0.5360575914382935
+        },
+        {
+          "index": 837,
+          "similarity": 0.5250363945960999
+        },
+        {
+          "index": 870,
+          "similarity": 0.5109368562698364
+        },
+        {
+          "index": 203,
+          "similarity": 0.5100083351135254
+        },
+        {
+          "index": 120,
+          "similarity": 0.5016530156135559
+        },
+        {
+          "index": 451,
+          "similarity": 0.48959603905677795
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:09:04.124179",
+      "query": "politics",
+      "results_count": 10,
+      "response_time": 0.31899285316467285,
+      "results": [
+        {
+          "index": 504,
+          "similarity": 0.6112396121025085
+        },
+        {
+          "index": 81,
+          "similarity": 0.5975354909896851
+        },
+        {
+          "index": 334,
+          "similarity": 0.5519084930419922
+        },
+        {
+          "index": 762,
+          "similarity": 0.5386036038398743
+        },
+        {
+          "index": 7,
+          "similarity": 0.5360575914382935
+        },
+        {
+          "index": 837,
+          "similarity": 0.5250363945960999
+        },
+        {
+          "index": 870,
+          "similarity": 0.5109368562698364
+        },
+        {
+          "index": 203,
+          "similarity": 0.5100083351135254
+        },
+        {
+          "index": 120,
+          "similarity": 0.5016530156135559
+        },
+        {
+          "index": 451,
+          "similarity": 0.48959603905677795
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:09:04.406179",
+      "query": "economics",
+      "results_count": 10,
+      "response_time": 0.2819995880126953,
+      "results": [
+        {
+          "index": 158,
+          "similarity": 0.5084147453308105
+        },
+        {
+          "index": 139,
+          "similarity": 0.4863283038139343
+        },
+        {
+          "index": 153,
+          "similarity": 0.48161205649375916
+        },
+        {
+          "index": 28,
+          "similarity": 0.4767841696739197
+        },
+        {
+          "index": 695,
+          "similarity": 0.47039681673049927
+        },
+        {
+          "index": 856,
+          "similarity": 0.45742249488830566
+        },
+        {
+          "index": 41,
+          "similarity": 0.4536603093147278
+        },
+        {
+          "index": 200,
+          "similarity": 0.45086193084716797
+        },
+        {
+          "index": 136,
+          "similarity": 0.4405979514122009
+        },
+        {
+          "index": 494,
+          "similarity": 0.43243223428726196
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:09:04.580179",
+      "query": "sports",
+      "results_count": 10,
+      "response_time": 0.17400050163269043,
+      "results": [
+        {
+          "index": 234,
+          "similarity": 0.5660823583602905
+        },
+        {
+          "index": 224,
+          "similarity": 0.5499511957168579
+        },
+        {
+          "index": 782,
+          "similarity": 0.5443384647369385
+        },
+        {
+          "index": 348,
+          "similarity": 0.5395026803016663
+        },
+        {
+          "index": 349,
+          "similarity": 0.5375761985778809
+        },
+        {
+          "index": 107,
+          "similarity": 0.5358742475509644
+        },
+        {
+          "index": 932,
+          "similarity": 0.5261316299438477
+        },
+        {
+          "index": 174,
+          "similarity": 0.5147339105606079
+        },
+        {
+          "index": 760,
+          "similarity": 0.5145624279975891
+        },
+        {
+          "index": 905,
+          "similarity": 0.5115976333618164
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:09:04.786181",
+      "query": "technology",
+      "results_count": 10,
+      "response_time": 0.20600175857543945,
+      "results": [
+        {
+          "index": 1,
+          "similarity": 0.4706483483314514
+        },
+        {
+          "index": 849,
+          "similarity": 0.4436246156692505
+        },
+        {
+          "index": 844,
+          "similarity": 0.3984642028808594
+        },
+        {
+          "index": 470,
+          "similarity": 0.35693371295928955
+        },
+        {
+          "index": 749,
+          "similarity": 0.3460714817047119
+        },
+        {
+          "index": 532,
+          "similarity": 0.34592652320861816
+        },
+        {
+          "index": 186,
+          "similarity": 0.3448970317840576
+        },
+        {
+          "index": 310,
+          "similarity": 0.3426395654678345
+        },
+        {
+          "index": 17,
+          "similarity": 0.34151357412338257
+        },
+        {
+          "index": 546,
+          "similarity": 0.3412325382232666
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:09:04.983182",
+      "query": "culture",
+      "results_count": 10,
+      "response_time": 0.19700098037719727,
+      "results": [
+        {
+          "index": 417,
+          "similarity": 0.5251925587654114
+        },
+        {
+          "index": 964,
+          "similarity": 0.5119376182556152
+        },
+        {
+          "index": 42,
+          "similarity": 0.4263797998428345
+        },
+        {
+          "index": 730,
+          "similarity": 0.42636001110076904
+        },
+        {
+          "index": 775,
+          "similarity": 0.41794246435165405
+        },
+        {
+          "index": 829,
+          "similarity": 0.4071738123893738
+        },
+        {
+          "index": 237,
+          "similarity": 0.3980672061443329
+        },
+        {
+          "index": 751,
+          "similarity": 0.3944905698299408
+        },
+        {
+          "index": 71,
+          "similarity": 0.385421484708786
+        },
+        {
+          "index": 725,
+          "similarity": 0.3685683012008667
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:10:57.000976",
+      "query": "olimpiada",
+      "results_count": 10,
+      "response_time": 1.1539976596832275,
+      "results": [
+        {
+          "index": 864,
+          "similarity": 0.6423672437667847
+        },
+        {
+          "index": 440,
+          "similarity": 0.6303250789642334
+        },
+        {
+          "index": 960,
+          "similarity": 0.5884296894073486
+        },
+        {
+          "index": 250,
+          "similarity": 0.5859975814819336
+        },
+        {
+          "index": 724,
+          "similarity": 0.5692053437232971
+        },
+        {
+          "index": 63,
+          "similarity": 0.561043381690979
+        },
+        {
+          "index": 356,
+          "similarity": 0.559855580329895
+        },
+        {
+          "index": 841,
+          "similarity": 0.5577023029327393
+        },
+        {
+          "index": 664,
+          "similarity": 0.553734302520752
+        },
+        {
+          "index": 796,
+          "similarity": 0.5493667125701904
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:12:07.331266",
+      "query": "olympic games",
+      "results_count": 10,
+      "response_time": 0.1529979705810547,
+      "results": [
+        {
+          "index": 250,
+          "similarity": 0.6457674503326416
+        },
+        {
+          "index": 864,
+          "similarity": 0.6345490217208862
+        },
+        {
+          "index": 761,
+          "similarity": 0.5926943421363831
+        },
+        {
+          "index": 960,
+          "similarity": 0.5872477293014526
+        },
+        {
+          "index": 440,
+          "similarity": 0.5779136419296265
+        },
+        {
+          "index": 796,
+          "similarity": 0.559783935546875
+        },
+        {
+          "index": 82,
+          "similarity": 0.5318235158920288
+        },
+        {
+          "index": 841,
+          "similarity": 0.5256226658821106
+        },
+        {
+          "index": 356,
+          "similarity": 0.5187463760375977
+        },
+        {
+          "index": 384,
+          "similarity": 0.5150079727172852
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:14:16.057663",
+      "query": "USA",
+      "results_count": 10,
+      "response_time": 0.19001364707946777,
+      "results": [
+        {
+          "index": 182,
+          "similarity": 0.46052056550979614
+        },
+        {
+          "index": 535,
+          "similarity": 0.4290822148323059
+        },
+        {
+          "index": 88,
+          "similarity": 0.37491926550865173
+        },
+        {
+          "index": 112,
+          "similarity": 0.3592222332954407
+        },
+        {
+          "index": 739,
+          "similarity": 0.3499225080013275
+        },
+        {
+          "index": 150,
+          "similarity": 0.34958380460739136
+        },
+        {
+          "index": 353,
+          "similarity": 0.3469579219818115
+        },
+        {
+          "index": 434,
+          "similarity": 0.3456512689590454
+        },
+        {
+          "index": 113,
+          "similarity": 0.33644330501556396
+        },
+        {
+          "index": 625,
+          "similarity": 0.3359913229942322
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:15:06.673218",
+      "query": "рынок труда",
+      "results_count": 10,
+      "response_time": 0.2559976577758789,
+      "results": [
+        {
+          "index": 179,
+          "similarity": 0.637249231338501
+        },
+        {
+          "index": 619,
+          "similarity": 0.544502854347229
+        },
+        {
+          "index": 138,
+          "similarity": 0.5373147130012512
+        },
+        {
+          "index": 856,
+          "similarity": 0.5310987234115601
+        },
+        {
+          "index": 717,
+          "similarity": 0.5155425071716309
+        },
+        {
+          "index": 941,
+          "similarity": 0.4673404097557068
+        },
+        {
+          "index": 139,
+          "similarity": 0.42358464002609253
+        },
+        {
+          "index": 494,
+          "similarity": 0.41544878482818604
+        },
+        {
+          "index": 130,
+          "similarity": 0.41415953636169434
+        },
+        {
+          "index": 158,
+          "similarity": 0.40484875440597534
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:17:15.067571",
+      "query": "immigrants in eu",
+      "results_count": 10,
+      "response_time": 0.20599961280822754,
+      "results": [
+        {
+          "index": 68,
+          "similarity": 0.49665772914886475
+        },
+        {
+          "index": 654,
+          "similarity": 0.47763362526893616
+        },
+        {
+          "index": 371,
+          "similarity": 0.4612414240837097
+        },
+        {
+          "index": 941,
+          "similarity": 0.4609449803829193
+        },
+        {
+          "index": 94,
+          "similarity": 0.44083118438720703
+        },
+        {
+          "index": 275,
+          "similarity": 0.3823937773704529
+        },
+        {
+          "index": 696,
+          "similarity": 0.3638410270214081
+        },
+        {
+          "index": 420,
+          "similarity": 0.3529024124145508
+        },
+        {
+          "index": 278,
+          "similarity": 0.3232438564300537
+        },
+        {
+          "index": 619,
+          "similarity": 0.3196854889392853
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T20:37:23.618110",
+      "query": "movie event",
+      "results_count": 10,
+      "response_time": 2.691007614135742,
+      "results": [
+        {
+          "index": 591,
+          "similarity": 0.6119003891944885
+        },
+        {
+          "index": 643,
+          "similarity": 0.541973888874054
+        },
+        {
+          "index": 422,
+          "similarity": 0.5197386741638184
+        },
+        {
+          "index": 65,
+          "similarity": 0.5168967843055725
+        },
+        {
+          "index": 247,
+          "similarity": 0.4999263286590576
+        },
+        {
+          "index": 212,
+          "similarity": 0.491247296333313
+        },
+        {
+          "index": 833,
+          "similarity": 0.48747938871383667
+        },
+        {
+          "index": 547,
+          "similarity": 0.4774807095527649
+        },
+        {
+          "index": 511,
+          "similarity": 0.47654086351394653
+        },
+        {
+          "index": 119,
+          "similarity": 0.4657396674156189
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T20:37:50.832548",
+      "query": "kino festival",
+      "results_count": 10,
+      "response_time": 0.3589973449707031,
+      "results": [
+        {
+          "index": 591,
+          "similarity": 0.6541872024536133
+        },
+        {
+          "index": 422,
+          "similarity": 0.6349841356277466
+        },
+        {
+          "index": 643,
+          "similarity": 0.5582805275917053
+        },
+        {
+          "index": 247,
+          "similarity": 0.535345733165741
+        },
+        {
+          "index": 65,
+          "similarity": 0.529879093170166
+        },
+        {
+          "index": 119,
+          "similarity": 0.5227376222610474
+        },
+        {
+          "index": 29,
+          "similarity": 0.5217105746269226
+        },
+        {
+          "index": 833,
+          "similarity": 0.5175132751464844
+        },
+        {
+          "index": 74,
+          "similarity": 0.5147335529327393
+        },
+        {
+          "index": 10,
+          "similarity": 0.5049647092819214
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T20:38:04.694864",
+      "query": "фестиваль кино",
+      "results_count": 10,
+      "response_time": 0.2519962787628174,
+      "results": [
+        {
+          "index": 591,
+          "similarity": 0.6634830832481384
+        },
+        {
+          "index": 422,
+          "similarity": 0.6528588533401489
+        },
+        {
+          "index": 833,
+          "similarity": 0.642722487449646
+        },
+        {
+          "index": 29,
+          "similarity": 0.588480532169342
+        },
+        {
+          "index": 643,
+          "similarity": 0.5872917175292969
+        },
+        {
+          "index": 65,
+          "similarity": 0.5829183459281921
+        },
+        {
+          "index": 10,
+          "similarity": 0.5819365978240967
+        },
+        {
+          "index": 119,
+          "similarity": 0.5718910694122314
+        },
+        {
+          "index": 634,
+          "similarity": 0.5586520433425903
+        },
+        {
+          "index": 889,
+          "similarity": 0.5503363609313965
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T20:38:32.880328",
+      "query": "politic situation in EU",
+      "results_count": 10,
+      "response_time": 0.3790016174316406,
+      "results": [
+        {
+          "index": 67,
+          "similarity": 0.693967342376709
+        },
+        {
+          "index": 203,
+          "similarity": 0.6312688589096069
+        },
+        {
+          "index": 536,
+          "similarity": 0.5561293363571167
+        },
+        {
+          "index": 654,
+          "similarity": 0.552619457244873
+        },
+        {
+          "index": 295,
+          "similarity": 0.5474581122398376
+        },
+        {
+          "index": 120,
+          "similarity": 0.5474277138710022
+        },
+        {
+          "index": 837,
+          "similarity": 0.5168747305870056
+        },
+        {
+          "index": 334,
+          "similarity": 0.49972105026245117
+        },
+        {
+          "index": 467,
+          "similarity": 0.497617244720459
+        },
+        {
+          "index": 762,
+          "similarity": 0.49432575702667236
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T20:38:59.504137",
+      "query": "politicka situace ve EU",
+      "results_count": 10,
+      "response_time": 0.42400026321411133,
+      "results": [
+        {
+          "index": 67,
+          "similarity": 0.7079451084136963
+        },
+        {
+          "index": 203,
+          "similarity": 0.6444380283355713
+        },
+        {
+          "index": 654,
+          "similarity": 0.5785472393035889
+        },
+        {
+          "index": 536,
+          "similarity": 0.5744677782058716
+        },
+        {
+          "index": 295,
+          "similarity": 0.5453535318374634
+        },
+        {
+          "index": 120,
+          "similarity": 0.5423861742019653
+        },
+        {
+          "index": 467,
+          "similarity": 0.5171371102333069
+        },
+        {
+          "index": 811,
+          "similarity": 0.5054292678833008
+        },
+        {
+          "index": 434,
+          "similarity": 0.503757894039154
+        },
+        {
+          "index": 381,
+          "similarity": 0.5012023448944092
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-12T23:36:22.857567",
+      "query": "movie",
+      "results_count": 10,
+      "response_time": 2.1580018997192383,
+      "avg_similarity": 0.4897492229938507,
+      "max_similarity": 0.5253774523735046
+    },
+    {
+      "timestamp": "2025-08-12T23:37:11.670185",
+      "query": "economics",
+      "results_count": 10,
+      "response_time": 0.1719968318939209,
+      "avg_similarity": 0.4658511012792587,
+      "max_similarity": 0.5084147453308105
+    },
+    {
+      "timestamp": "2025-08-12T23:37:13.814184",
+      "query": "politics",
+      "results_count": 10,
+      "response_time": 0.15599679946899414,
+      "avg_similarity": 0.5372575432062149,
+      "max_similarity": 0.6112396121025085
+    },
+    {
+      "timestamp": "2025-08-13T22:37:21.548468",
+      "query": "Cestování po České republice",
+      "results_count": 10,
+      "response_time": 2.198005199432373,
+      "results": [
+        {
+          "index": 566,
+          "similarity": 0.6255372166633606
+        },
+        {
+          "index": 765,
+          "similarity": 0.6217527389526367
+        },
+        {
+          "index": 89,
+          "similarity": 0.6038148403167725
+        },
+        {
+          "index": 393,
+          "similarity": 0.5819187164306641
+        },
+        {
+          "index": 696,
+          "similarity": 0.5810426473617554
+        },
+        {
+          "index": 785,
+          "similarity": 0.5797038078308105
+        },
+        {
+          "index": 111,
+          "similarity": 0.5791232585906982
+        },
+        {
+          "index": 877,
+          "similarity": 0.5725687742233276
+        },
+        {
+          "index": 289,
+          "similarity": 0.571368932723999
+        },
+        {
+          "index": 34,
+          "similarity": 0.5712275505065918
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-13T22:38:02.506771",
+      "query": "filmovy festival",
+      "results_count": 10,
+      "response_time": 0.5479991436004639,
+      "results": [
+        {
+          "index": 591,
+          "similarity": 0.6526219844818115
+        },
+        {
+          "index": 422,
+          "similarity": 0.62546706199646
+        },
+        {
+          "index": 643,
+          "similarity": 0.5515847206115723
+        },
+        {
+          "index": 247,
+          "similarity": 0.5393237471580505
+        },
+        {
+          "index": 65,
+          "similarity": 0.5149215459823608
+        },
+        {
+          "index": 29,
+          "similarity": 0.5109363794326782
+        },
+        {
+          "index": 119,
+          "similarity": 0.5098631978034973
+        },
+        {
+          "index": 634,
+          "similarity": 0.5062284469604492
+        },
+        {
+          "index": 833,
+          "similarity": 0.505467414855957
+        },
+        {
+          "index": 74,
+          "similarity": 0.503516435623169
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-13T22:38:44.400485",
+      "query": "sportovní události v Evropě",
+      "results_count": 10,
+      "response_time": 0.5300023555755615,
+      "results": [
+        {
+          "index": 48,
+          "similarity": 0.6962279081344604
+        },
+        {
+          "index": 664,
+          "similarity": 0.6410003900527954
+        },
+        {
+          "index": 396,
+          "similarity": 0.6210932731628418
+        },
+        {
+          "index": 674,
+          "similarity": 0.6118596792221069
+        },
+        {
+          "index": 356,
+          "similarity": 0.6093999147415161
+        },
+        {
+          "index": 771,
+          "similarity": 0.5998580455780029
+        },
+        {
+          "index": 607,
+          "similarity": 0.5963456630706787
+        },
+        {
+          "index": 536,
+          "similarity": 0.5880836248397827
+        },
+        {
+          "index": 21,
+          "similarity": 0.5852084159851074
+        },
+        {
+          "index": 440,
+          "similarity": 0.5843461751937866
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:25:35.979683",
+      "query": "ladvi",
+      "results_count": 10,
+      "response_time": 3.2989957332611084,
+      "results": [
+        {
+          "index": 994,
+          "similarity": 0.5382466316223145
+        },
+        {
+          "index": 659,
+          "similarity": 0.5091351866722107
+        },
+        {
+          "index": 419,
+          "similarity": 0.5073375105857849
+        },
+        {
+          "index": 449,
+          "similarity": 0.49060240387916565
+        },
+        {
+          "index": 452,
+          "similarity": 0.4722895622253418
+        },
+        {
+          "index": 620,
+          "similarity": 0.4681445360183716
+        },
+        {
+          "index": 290,
+          "similarity": 0.4612017869949341
+        },
+        {
+          "index": 315,
+          "similarity": 0.46068039536476135
+        },
+        {
+          "index": 949,
+          "similarity": 0.4579046964645386
+        },
+        {
+          "index": 294,
+          "similarity": 0.453752338886261
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:26:42.499597",
+      "query": "finance a bankovnictvi",
+      "results_count": 10,
+      "response_time": 0.42800045013427734,
+      "results": [
+        {
+          "index": 43,
+          "similarity": 0.5701608657836914
+        },
+        {
+          "index": 660,
+          "similarity": 0.5698071122169495
+        },
+        {
+          "index": 196,
+          "similarity": 0.5609058141708374
+        },
+        {
+          "index": 564,
+          "similarity": 0.5523890852928162
+        },
+        {
+          "index": 258,
+          "similarity": 0.5403324365615845
+        },
+        {
+          "index": 382,
+          "similarity": 0.5365656614303589
+        },
+        {
+          "index": 358,
+          "similarity": 0.5258886218070984
+        },
+        {
+          "index": 113,
+          "similarity": 0.5233945250511169
+        },
+        {
+          "index": 3,
+          "similarity": 0.5137120485305786
+        },
+        {
+          "index": 2,
+          "similarity": 0.5074625611305237
+        }
+      ],
+      "user_feedback": {}
+    }
+  ],
+  "recommendation_logs": [
+    {
+      "timestamp": "2025-08-10T03:05:27.243951",
+      "base_article": 591,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.014997720718383789,
+      "recommendations": [
+        {
+          "index": 460,
+          "similarity": 0.6001648902893066
+        },
+        {
+          "index": 422,
+          "similarity": 0.5990423560142517
+        },
+        {
+          "index": 119,
+          "similarity": 0.5743844509124756
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:05:45.225744",
+      "base_article": 422,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.001998424530029297,
+      "recommendations": [
+        {
+          "index": 10,
+          "similarity": 0.7569403648376465
+        },
+        {
+          "index": 306,
+          "similarity": 0.7298921942710876
+        },
+        {
+          "index": 346,
+          "similarity": 0.678429126739502
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:05:55.276759",
+      "base_article": 346,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0019953250885009766,
+      "recommendations": [
+        {
+          "index": 10,
+          "similarity": 0.711062490940094
+        },
+        {
+          "index": 249,
+          "similarity": 0.6927456855773926
+        },
+        {
+          "index": 691,
+          "similarity": 0.683802604675293
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:07:12.973060",
+      "base_article": 625,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0019986629486083984,
+      "recommendations": [
+        {
+          "index": 226,
+          "similarity": 0.6521797180175781
+        },
+        {
+          "index": 164,
+          "similarity": 0.5768014788627625
+        },
+        {
+          "index": 687,
+          "similarity": 0.5711401700973511
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:07:25.579262",
+      "base_article": 226,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.001999378204345703,
+      "recommendations": [
+        {
+          "index": 625,
+          "similarity": 0.6521797180175781
+        },
+        {
+          "index": 566,
+          "similarity": 0.6266376972198486
+        },
+        {
+          "index": 674,
+          "similarity": 0.6070899963378906
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:07:42.770863",
+      "base_article": 226,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.011002063751220703,
+      "recommendations": [
+        {
+          "index": 625,
+          "similarity": 0.6521797180175781
+        },
+        {
+          "index": 566,
+          "similarity": 0.6266376972198486
+        },
+        {
+          "index": 674,
+          "similarity": 0.6070899963378906
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:10:00.567539",
+      "base_article": 977,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0020017623901367188,
+      "recommendations": [
+        {
+          "index": 634,
+          "similarity": 0.5733048915863037
+        },
+        {
+          "index": 311,
+          "similarity": 0.5712970495223999
+        },
+        {
+          "index": 994,
+          "similarity": 0.5711870193481445
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:10:07.783536",
+      "base_article": 994,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0019998550415039062,
+      "recommendations": [
+        {
+          "index": 419,
+          "similarity": 0.8089228868484497
+        },
+        {
+          "index": 449,
+          "similarity": 0.8007756471633911
+        },
+        {
+          "index": 949,
+          "similarity": 0.7996361255645752
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:10:22.939968",
+      "base_article": 994,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.002002716064453125,
+      "recommendations": [
+        {
+          "index": 419,
+          "similarity": 0.8089228868484497
+        },
+        {
+          "index": 449,
+          "similarity": 0.8007756471633911
+        },
+        {
+          "index": 949,
+          "similarity": 0.7996361255645752
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:10:29.076525",
+      "base_article": 994,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0019996166229248047,
+      "recommendations": [
+        {
+          "index": 419,
+          "similarity": 0.8089228868484497
+        },
+        {
+          "index": 449,
+          "similarity": 0.8007756471633911
+        },
+        {
+          "index": 949,
+          "similarity": 0.7996361255645752
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:10:33.277529",
+      "base_article": 449,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0019948482513427734,
+      "recommendations": [
+        {
+          "index": 949,
+          "similarity": 0.9010856747627258
+        },
+        {
+          "index": 620,
+          "similarity": 0.8691943883895874
+        },
+        {
+          "index": 659,
+          "similarity": 0.8110077381134033
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:10:44.874983",
+      "base_article": 664,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0030112266540527344,
+      "recommendations": [
+        {
+          "index": 644,
+          "similarity": 0.6887410879135132
+        },
+        {
+          "index": 533,
+          "similarity": 0.6883673667907715
+        },
+        {
+          "index": 449,
+          "similarity": 0.6741421818733215
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:11:03.472216",
+      "base_article": 664,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0020029544830322266,
+      "recommendations": [
+        {
+          "index": 644,
+          "similarity": 0.6887410879135132
+        },
+        {
+          "index": 533,
+          "similarity": 0.6883673667907715
+        },
+        {
+          "index": 449,
+          "similarity": 0.6741421818733215
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:12:18.642649",
+      "base_article": 250,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.002998828887939453,
+      "recommendations": [
+        {
+          "index": 761,
+          "similarity": 0.5896519422531128
+        },
+        {
+          "index": 960,
+          "similarity": 0.5871562957763672
+        },
+        {
+          "index": 515,
+          "similarity": 0.5570845603942871
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:14:18.363389",
+      "base_article": 182,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0020003318786621094,
+      "recommendations": [
+        {
+          "index": 353,
+          "similarity": 0.5319838523864746
+        },
+        {
+          "index": 88,
+          "similarity": 0.4871729016304016
+        },
+        {
+          "index": 952,
+          "similarity": 0.47424185276031494
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:14:30.952892",
+      "base_article": 535,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0029993057250976562,
+      "recommendations": [
+        {
+          "index": 66,
+          "similarity": 0.6136810183525085
+        },
+        {
+          "index": 386,
+          "similarity": 0.6001007556915283
+        },
+        {
+          "index": 911,
+          "similarity": 0.5956044793128967
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:16:30.535746",
+      "base_article": 619,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0019991397857666016,
+      "recommendations": [
+        {
+          "index": 856,
+          "similarity": 0.798992395401001
+        },
+        {
+          "index": 314,
+          "similarity": 0.7689054608345032
+        },
+        {
+          "index": 494,
+          "similarity": 0.7601699829101562
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:16:42.975434",
+      "base_article": 856,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.007004976272583008,
+      "recommendations": [
+        {
+          "index": 179,
+          "similarity": 0.8118178844451904
+        },
+        {
+          "index": 619,
+          "similarity": 0.798992395401001
+        },
+        {
+          "index": 28,
+          "similarity": 0.7872998118400574
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:16:53.089764",
+      "base_article": 941,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0019960403442382812,
+      "recommendations": [
+        {
+          "index": 852,
+          "similarity": 0.5780733227729797
+        },
+        {
+          "index": 619,
+          "similarity": 0.577796220779419
+        },
+        {
+          "index": 860,
+          "similarity": 0.5670964121818542
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:17:23.440431",
+      "base_article": 68,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.002996683120727539,
+      "recommendations": [
+        {
+          "index": 933,
+          "similarity": 0.5095455050468445
+        },
+        {
+          "index": 775,
+          "similarity": 0.49607935547828674
+        },
+        {
+          "index": 764,
+          "similarity": 0.4698321521282196
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:18:21.089570",
+      "base_article": 933,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.001996755599975586,
+      "recommendations": [
+        {
+          "index": 359,
+          "similarity": 0.6853009462356567
+        },
+        {
+          "index": 492,
+          "similarity": 0.6816771030426025
+        },
+        {
+          "index": 812,
+          "similarity": 0.6725168228149414
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T03:18:30.907236",
+      "base_article": 492,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.007995128631591797,
+      "recommendations": [
+        {
+          "index": 812,
+          "similarity": 0.7599923014640808
+        },
+        {
+          "index": 315,
+          "similarity": 0.699927031993866
+        },
+        {
+          "index": 778,
+          "similarity": 0.6985611915588379
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-10T20:39:12.518038",
+      "base_article": 203,
+      "type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0019989013671875,
+      "recommendations": [
+        {
+          "index": 334,
+          "similarity": 0.7673325538635254
+        },
+        {
+          "index": 120,
+          "similarity": 0.7153161764144897
+        },
+        {
+          "index": 295,
+          "similarity": 0.6936585307121277
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-12T23:36:25.544562",
+      "base_article_id": 591,
+      "recommendation_type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.007996559143066406,
+      "avg_similarity": 0.5422404706478119,
+      "max_similarity": 0.5500824451446533
+    },
+    {
+      "timestamp": "2025-08-12T23:36:31.473563",
+      "base_article_id": 460,
+      "recommendation_type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.005000114440917969,
+      "avg_similarity": 0.5423315564791361,
+      "max_similarity": 0.5540573000907898
+    },
+    {
+      "timestamp": "2025-08-12T23:36:38.107455",
+      "base_article_id": 529,
+      "recommendation_type": "article_based",
+      "recommendations_count": 3,
+      "response_time": 0.0049932003021240234,
+      "avg_similarity": 0.5260145862897238,
+      "max_similarity": 0.5302138328552246
+    },
+    {
+      "timestamp": "2025-08-13T22:37:25.580190",
+      "base_article": 566,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 0.7029995918273926,
+      "recommendations": [
+        {
+          "index": 150,
+          "similarity": 0.6188820600509644
+        },
+        {
+          "index": 877,
+          "similarity": 0.5860658884048462
+        },
+        {
+          "index": 42,
+          "similarity": 0.5609849691390991
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-13T22:37:44.588334",
+      "base_article": 765,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 0.8199961185455322,
+      "recommendations": [
+        {
+          "index": 150,
+          "similarity": 0.6038486957550049
+        },
+        {
+          "index": 566,
+          "similarity": 0.5728693604469299
+        },
+        {
+          "index": 877,
+          "similarity": 0.5711236000061035
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-13T22:38:07.379234",
+      "base_article": 591,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 1.1379971504211426,
+      "recommendations": [
+        {
+          "index": 422,
+          "similarity": 0.6240126490592957
+        },
+        {
+          "index": 803,
+          "similarity": 0.5790845155715942
+        },
+        {
+          "index": 460,
+          "similarity": 0.5777287483215332
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-13T22:38:50.422482",
+      "base_article": 664,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 2.3309948444366455,
+      "recommendations": [
+        {
+          "index": 223,
+          "similarity": 0.6640437841415405
+        },
+        {
+          "index": 674,
+          "similarity": 0.6350175142288208
+        },
+        {
+          "index": 356,
+          "similarity": 0.6325246095657349
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-13T22:39:00.990022",
+      "base_article": 674,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 1.3119971752166748,
+      "recommendations": [
+        {
+          "index": 664,
+          "similarity": 0.6596998572349548
+        },
+        {
+          "index": 223,
+          "similarity": 0.6533270478248596
+        },
+        {
+          "index": 566,
+          "similarity": 0.6197655200958252
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-13T22:39:15.549764",
+      "base_article": 223,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 1.4069976806640625,
+      "recommendations": [
+        {
+          "index": 829,
+          "similarity": 0.6757820248603821
+        },
+        {
+          "index": 42,
+          "similarity": 0.6710814237594604
+        },
+        {
+          "index": 10,
+          "similarity": 0.6707620620727539
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:25:39.002320",
+      "base_article": 994,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 1.051997184753418,
+      "recommendations": [
+        {
+          "index": 659,
+          "similarity": 0.7020038366317749
+        },
+        {
+          "index": 949,
+          "similarity": 0.6772451400756836
+        },
+        {
+          "index": 449,
+          "similarity": 0.6748634576797485
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:25:39.005324",
+      "base_article": 994,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 0.08,
+      "recommendations": [
+        {
+          "index": 659,
+          "similarity": 0.7020038366317749
+        },
+        {
+          "index": 949,
+          "similarity": 0.6772451400756836
+        },
+        {
+          "index": 449,
+          "similarity": 0.6748634576797485
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:25:44.402891",
+      "base_article": 659,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 3.5419998168945312,
+      "recommendations": [
+        {
+          "index": 449,
+          "similarity": 0.670856773853302
+        },
+        {
+          "index": 949,
+          "similarity": 0.6644339561462402
+        },
+        {
+          "index": 994,
+          "similarity": 0.6627302169799805
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:25:44.630894",
+      "base_article": 659,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 0.08,
+      "recommendations": [
+        {
+          "index": 449,
+          "similarity": 0.670856773853302
+        },
+        {
+          "index": 949,
+          "similarity": 0.6644339561462402
+        },
+        {
+          "index": 994,
+          "similarity": 0.6627302169799805
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:25:45.755891",
+      "base_article": 949,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 1.3349952697753906,
+      "recommendations": [
+        {
+          "index": 449,
+          "similarity": 0.7132676839828491
+        },
+        {
+          "index": 659,
+          "similarity": 0.7098610997200012
+        },
+        {
+          "index": 620,
+          "similarity": 0.6869817972183228
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:25:45.782895",
+      "base_article": 949,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 0.08,
+      "recommendations": [
+        {
+          "index": 449,
+          "similarity": 0.7132676839828491
+        },
+        {
+          "index": 659,
+          "similarity": 0.7098610997200012
+        },
+        {
+          "index": 620,
+          "similarity": 0.6869817972183228
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:26:49.684951",
+      "base_article": 43,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 1.519540548324585,
+      "recommendations": [
+        {
+          "index": 86,
+          "similarity": 0.537158191204071
+        },
+        {
+          "index": 338,
+          "similarity": 0.5356797575950623
+        },
+        {
+          "index": 536,
+          "similarity": 0.5311675667762756
+        }
+      ],
+      "user_feedback": {}
+    },
+    {
+      "timestamp": "2025-08-14T05:26:49.694945",
+      "base_article": 43,
+      "type": "article_based_with_history",
+      "recommendations_count": 3,
+      "response_time": 0.08,
+      "recommendations": [
+        {
+          "index": 86,
+          "similarity": 0.537158191204071
+        },
+        {
+          "index": 338,
+          "similarity": 0.5356797575950623
+        },
+        {
+          "index": 536,
+          "similarity": 0.5311675667762756
+        }
+      ],
+      "user_feedback": {}
+    }
+  ],
+  "user_feedback": {
+    "session_1754787914831_fi3rjn4pm": [
+      {
+        "timestamp": "2025-08-10T03:05:45.152749",
+        "item_id": 422,
+        "type": "recommendation",
+        "rating": 5
+      },
+      {
+        "timestamp": "2025-08-10T03:06:03.033385",
+        "item_id": 346,
+        "type": "search",
+        "rating": 5
+      },
+      {
+        "timestamp": "2025-08-10T03:07:18.835261",
+        "item_id": 625,
+        "type": "search",
+        "rating": 5
+      },
+      {
+        "timestamp": "2025-08-10T03:07:34.253364",
+        "item_id": 226,
+        "type": "search",
+        "rating": 3
+      },
+      {
+        "timestamp": "2025-08-10T03:10:04.425538",
+        "item_id": 977,
+        "type": "search",
+        "rating": 5
+      },
+      {
+        "timestamp": "2025-08-10T03:10:16.237967",
+        "item_id": 994,
+        "type": "search",
+        "rating": 1
+      },
+      {
+        "timestamp": "2025-08-10T03:10:40.119136",
+        "item_id": 449,
+        "type": "search",
+        "rating": 4
+      },
+      {
+        "timestamp": "2025-08-10T03:16:40.705050",
+        "item_id": 619,
+        "type": "search",
+        "rating": 5
+      },
+      {
+        "timestamp": "2025-08-10T03:18:28.559256",
+        "item_id": 933,
+        "type": "search",
+        "rating": 3
+      },
+      {
+        "timestamp": "2025-08-10T03:18:35.410241",
+        "item_id": 492,
+        "type": "search",
+        "rating": 5
+      }
+    ],
+    "session_1754851026239_t27tq2v71": [
+      {
+        "timestamp": "2025-08-10T20:39:21.803195",
+        "item_id": 203,
+        "type": "search",
+        "rating": 5
+      }
+    ],
+    "session_1755034573338_5xnlotnho": [
+      {
+        "timestamp": "2025-08-12T23:37:44.597252",
+        "session_id": "session_1755034573338_5xnlotnho",
+        "item_id": 529,
+        "feedback_type": "search",
+        "rating": 5
+      }
+    ],
+    "session_1755117399910_dz8jfi89h": [
+      {
+        "timestamp": "2025-08-13T22:39:11.191765",
+        "item_id": 674,
+        "type": "search",
+        "rating": 5
+      },
+      {
+        "timestamp": "2025-08-13T22:39:22.557091",
+        "item_id": 223,
+        "type": "search",
+        "rating": 3
+      }
+    ],
+    "session_1755141923887_d2g4lsbtj": [
+      {
+        "timestamp": "2025-08-14T05:27:00.546484",
+        "item_id": 43,
+        "type": "search",
+        "rating": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Evaluation Metrics - News Discovery System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            margin-top: 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-card h3 {
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .large-card {
+            grid-column: 1 / -1;
+        }
+
+        .tabs {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .tab-button.active {
+            color: #3498db;
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .tab-content {
+            padding: 1.5rem;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .current-query-section {
+            background: rgba(52, 152, 219, 0.05);
+            border: 2px solid rgba(52, 152, 219, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .current-query-section h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .query-display {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #3498db;
+        }
+
+        .query-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .query-timestamp {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .overall-stats-section {
+            background: rgba(149, 165, 166, 0.05);
+            border: 2px solid rgba(149, 165, 166, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .overall-stats-section h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .log-entry {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .log-entry .timestamp {
+            color: #666;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .log-entry .query {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .log-entry .stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-ready {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+        }
+
+        .status-demo {
+            background: rgba(243, 156, 18, 0.1);
+            color: #f39c12;
+        }
+
+        .status-error {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+
+        .refresh-btn {
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .metric-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .comparison-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .comparison-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3498db;
+        }
+
+        .comparison-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .no-data-message {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 System Evaluation Dashboard</h1>
+            <p>Performance Metrics & Quality Assessment for News Discovery System</p>
+            <div class="nav-links">
+                <a href="/">🏠 Main</a>
+                <a href="/metrics" class="active">📊 Metrics</a>
+            </div>
+        </div>
+
+        <!-- System Status Overview -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>🚀 System Status</h3>
+                <div class="metric-value" id="systemStatus">Loading...</div>
+                <div class="metric-description" id="systemDescription">Checking system status...</div>
+            </div>
+
+            <div class="metric-card">
+                <h3>📰 Articles Indexed</h3>
+                <div class="metric-value" id="articlesCount">-</div>
+                <div class="metric-description">Total articles available for search and recommendations</div>
+            </div>
+
+            <div class="metric-card">
+                <h3>🧠 Model Performance</h3>
+                <div class="metric-value" id="modelDevice">-</div>
+                <div class="metric-description" id="modelDescription">AI model and processing device information</div>
+            </div>
+
+            <div class="metric-card">
+                <h3>⚡ Avg Response Time</h3>
+                <div class="metric-value" id="avgResponseTime">-</div>
+                <div class="metric-description">Average time to process search queries</div>
+            </div>
+        </div>
+
+        <!-- Detailed Metrics Tabs -->
+        <div class="tabs">
+            <div class="tab-buttons">
+                <button class="tab-button active" onclick="showTab('core')">🔧 Core Operations</button>
+                <button class="tab-button" onclick="showTab('recommendations')">🎯 Recommendations Evaluation</button>
+                <button class="tab-button" onclick="showTab('logs')">📝 Activity Logs</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Core Operations Tab -->
+                <div id="core" class="tab-pane active">
+                    <h3>🔧 Core Operations Metrics</h3>
+                    <button class="refresh-btn" onclick="refreshCoreMetrics()">🔄 Refresh Metrics</button>
+                    
+                    <!-- Current Query Section -->
+                    <div class="current-query-section">
+                        <h4>🔍 Current Query Performance</h4>
+                        <div id="currentQueryDisplay">
+                            <div class="no-data-message">No recent query data available</div>
+                        </div>
+                    </div>
+
+                    <!-- Overall Statistics Section -->
+                    <div class="overall-stats-section">
+                        <h4>📊 Overall Performance Statistics</h4>
+                        <div class="metric-comparison">
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="searchAvgTime">-</div>
+                                <div class="comparison-label">Avg Search Time (s)</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="recAvgTime">-</div>
+                                <div class="comparison-label">Avg Recommendation Time (s)</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="totalSearches">-</div>
+                                <div class="comparison-label">Total Searches</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="totalRecs">-</div>
+                                <div class="comparison-label">Total Recommendations</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Evaluation Tab -->
+                <div id="recommendations" class="tab-pane">
+                    <h3>🎯 Recommendations Evaluation</h3>
+                    <button class="refresh-btn" onclick="refreshRecommendationMetrics()">🔄 Refresh Evaluation</button>
+
+                    <!-- Current Recommendation Evaluation -->
+                    <div class="current-query-section">
+                        <h4>🔍 Current Recommendation Evaluation</h4>
+                        <div id="currentRecDisplay">
+                            <div class="no-data-message">No recent recommendation data available</div>
+                        </div>
+                    </div>
+
+                    <!-- Overall Recommendation Statistics -->
+                    <div class="overall-stats-section">
+                        <h4>📊 Overall Recommendation Statistics</h4>
+                        <div class="metric-comparison">
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="avgRecall5">-</div>
+                                <div class="comparison-label">Avg Recall@5</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="avgRecall10">-</div>
+                                <div class="comparison-label">Avg Recall@10</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="avgMAP">-</div>
+                                <div class="comparison-label">Avg MAP</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="avgNDCG5">-</div>
+                                <div class="comparison-label">Avg NDCG@5</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="avgNDCG10">-</div>
+                                <div class="comparison-label">Avg NDCG@10</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value" id="avgSimilarity">-</div>
+                                <div class="comparison-label">Avg Similarity</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logs Tab -->
+                <div id="logs" class="tab-pane">
+                    <h3>📝 System Activity Logs</h3>
+                    <button class="refresh-btn" onclick="refreshLogs()">🔄 Refresh Logs</button>
+                    
+                    <div id="logsContainer">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evaluation Report -->
+        <div class="overall-stats-section">
+            <h3>📋 System Summary Report</h3>
+            <button class="refresh-btn" onclick="generateReport()">📊 Generate Full Report</button>
+            <div id="evaluationReport">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentMetrics = {};
+        let systemStatus = 'loading';
+        let lastQuery = null;
+        let lastRecommendation = null;
+
+        // API configuration
+        const API_BASE = '';
+
+        // Utility functions
+        async function apiCall(endpoint, options = {}) {
+            try {
+                const response = await fetch(API_BASE + endpoint, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('API call failed:', error);
+                throw error;
+            }
+        }
+
+        function formatNumber(num, decimals = 2) {
+            if (num === null || num === undefined || isNaN(num)) return '-';
+            return Number(num).toFixed(decimals);
+        }
+
+        function formatTime(seconds) {
+            if (seconds === null || seconds === undefined || isNaN(seconds)) return '-';
+            return formatNumber(seconds, 3) + 's';
+        }
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tab panes
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab pane
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Load data for the selected tab
+            if (tabName === 'logs') {
+                refreshLogs();
+            } else if (tabName === 'recommendations') {
+                refreshRecommendationMetrics();
+            } else if (tabName === 'core') {
+                refreshCoreMetrics();
+            }
+        }
+
+        // System status and overview
+        async function loadSystemStatus() {
+            try {
+                const data = await apiCall('/api/status');
+                
+                systemStatus = data.status;
+                
+                // Update status indicator
+                const statusElement = document.getElementById('systemStatus');
+                const descElement = document.getElementById('systemDescription');
+                
+                if (data.status === 'ready') {
+                    statusElement.innerHTML = '<span class="status-indicator status-ready">🟢 Ready</span>';
+                    descElement.textContent = data.message;
+                    
+                    document.getElementById('articlesCount').textContent = data.articles_count.toLocaleString();
+                    document.getElementById('modelDevice').textContent = data.device.toUpperCase();
+                    document.getElementById('modelDescription').textContent = `Model: ${data.model_name}`;
+                } else if (data.status === 'demo_mode') {
+                    statusElement.innerHTML = '<span class="status-indicator status-demo">🟡 Demo Mode</span>';
+                    descElement.textContent = 'System running in demo mode - limited functionality';
+                    
+                    document.getElementById('articlesCount').textContent = '0';
+                    document.getElementById('modelDevice').textContent = 'Demo';
+                    document.getElementById('modelDescription').textContent = 'Demo mode - install czech_news.parquet for full functionality';
+                } else {
+                    statusElement.innerHTML = '<span class="status-indicator status-error">🔴 Error</span>';
+                    descElement.textContent = 'System initialization failed';
+                }
+                
+            } catch (error) {
+                console.error('Failed to load system status:', error);
+                document.getElementById('systemStatus').innerHTML = '<span class="status-indicator status-error">🔴 Error</span>';
+                document.getElementById('systemDescription').textContent = 'Failed to connect to system';
+            }
+        }
+
+        // Core operations metrics
+        async function refreshCoreMetrics() {
+            try {
+                const data = await apiCall('/api/evaluation/metrics');
+                
+                if (data.status === 'demo_mode') {
+                    loadDemoCoreMetrics();
+                    return;
+                }
+                
+                currentMetrics = data.metrics;
+                
+                // Update overall performance metrics
+                const searchPerf = currentMetrics.performance?.search_performance || {};
+                const recPerf = currentMetrics.performance?.recommendation_performance || {};
+                
+                document.getElementById('searchAvgTime').textContent = formatTime(searchPerf.avg_response_time);
+                document.getElementById('recAvgTime').textContent = formatTime(recPerf.avg_response_time);
+                document.getElementById('totalSearches').textContent = (searchPerf.total_searches || 0).toLocaleString();
+                document.getElementById('totalRecs').textContent = (recPerf.total_recommendations || 0).toLocaleString();
+                
+                // Update average response time in overview
+                const avgTime = ((searchPerf.avg_response_time || 0) + (recPerf.avg_response_time || 0)) / 2;
+                document.getElementById('avgResponseTime').textContent = formatTime(avgTime);
+                
+                // Update current query display
+                updateCurrentQueryDisplay(data);
+                
+            } catch (error) {
+                console.error('Failed to refresh core metrics:', error);
+                loadDemoCoreMetrics();
+            }
+        }
+
+        function updateCurrentQueryDisplay(data) {
+            const displayElement = document.getElementById('currentQueryDisplay');
+            
+            // Get latest search log
+            const searchLogs = data.metrics?.logs?.search_logs || [];
+            if (searchLogs.length > 0) {
+                const latestSearch = searchLogs[searchLogs.length - 1];
+                displayElement.innerHTML = `
+                    <div class="query-display">
+                        <div class="query-text">Query: "${latestSearch.query}"</div>
+                        <div class="query-timestamp">Executed: ${new Date(latestSearch.timestamp).toLocaleString()}</div>
+                    </div>
+                    <div class="metric-comparison">
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatTime(latestSearch.response_time)}</div>
+                            <div class="comparison-label">Response Time</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${latestSearch.results_count}</div>
+                            <div class="comparison-label">Results Found</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${latestSearch.results && latestSearch.results.length > 0 ? formatNumber(Math.max(...latestSearch.results.map(r => r.similarity)), 3) : '-'}</div>
+                            <div class="comparison-label">Max Similarity</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${latestSearch.results && latestSearch.results.length > 0 ? formatNumber(latestSearch.results.reduce((sum, r) => sum + r.similarity, 0) / latestSearch.results.length, 3) : '-'}</div>
+                            <div class="comparison-label">Avg Similarity</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                displayElement.innerHTML = '<div class="no-data-message">No recent query data available</div>';
+            }
+        }
+
+        // Recommendations evaluation metrics - ИСПРАВЛЕНО
+        async function refreshRecommendationMetrics() {
+            try {
+                const data = await apiCall('/api/evaluation/metrics');
+                
+                if (data.status === 'demo_mode') {
+                    loadDemoRecommendationMetrics();
+                    return;
+                }
+                
+                const metrics = data.metrics || {};
+                
+                // Исправлено: используем правильные пути к данным
+                const searchQuality = metrics.search_quality || {};
+                const recQuality = metrics.recommendation_quality || {};
+                const performance = metrics.performance || {};
+                
+                // Update overall recommendation statistics
+                document.getElementById('avgRecall5').textContent = formatNumber(searchQuality.recall_at_5 || 0);
+                document.getElementById('avgRecall10').textContent = formatNumber(searchQuality.recall_at_10 || 0);
+                document.getElementById('avgMAP').textContent = formatNumber(searchQuality.mean_average_precision || 0);
+                document.getElementById('avgNDCG5').textContent = formatNumber(searchQuality.ndcg_at_5 || 0);
+                document.getElementById('avgNDCG10').textContent = formatNumber(searchQuality.ndcg_at_10 || 0);
+                
+                // Исправлено: проверяем рекомендации
+                const recPerf = performance.recommendation_performance || {};
+                const avgSim = recPerf.avg_similarity_score || recQuality.avg_similarity_score || 0;
+                document.getElementById('avgSimilarity').textContent = formatNumber(avgSim);
+                
+                // Update current recommendation display
+                updateCurrentRecommendationDisplay(data);
+                
+            } catch (error) {
+                console.error('Failed to refresh recommendation metrics:', error);
+                loadDemoRecommendationMetrics();
+            }
+        }
+
+        // ИСПРАВЛЕНО: функция отображения текущих рекомендаций
+        function updateCurrentRecommendationDisplay(data) {
+            const displayElement = document.getElementById('currentRecDisplay');
+            
+            // Исправлено: ищем логи рекомендаций в правильном месте
+            const recLogs = data.metrics?.logs?.recommendation_logs || [];
+            
+            if (recLogs.length > 0) {
+                const latestRec = recLogs[recLogs.length - 1];
+                
+                // Calculate basic metrics for current recommendation
+                const recommendations = latestRec.recommendations || [];
+                const similarities = recommendations.map(r => r.similarity || 0);
+                const avgSimilarity = similarities.length > 0 ? similarities.reduce((a, b) => a + b, 0) / similarities.length : 0;
+                const maxSimilarity = similarities.length > 0 ? Math.max(...similarities) : 0;
+                const minSimilarity = similarities.length > 0 ? Math.min(...similarities) : 0;
+                
+                displayElement.innerHTML = `
+                    <div class="query-display">
+                        <div class="query-text">Recommendation for Article #${latestRec.base_article || latestRec.article_index} (${latestRec.type || latestRec.recommendation_type || 'unknown'})</div>
+                        <div class="query-timestamp">Generated: ${new Date(latestRec.timestamp).toLocaleString()}</div>
+                    </div>
+                    <div class="metric-comparison">
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatTime(latestRec.response_time)}</div>
+                            <div class="comparison-label">Response Time</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${latestRec.recommendations_count || recommendations.length || 0}</div>
+                            <div class="comparison-label">Recommendations</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatNumber(avgSimilarity, 3)}</div>
+                            <div class="comparison-label">Avg Similarity</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatNumber(maxSimilarity, 3)}</div>
+                            <div class="comparison-label">Max Similarity</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatNumber(minSimilarity, 3)}</div>
+                            <div class="comparison-label">Min Similarity</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">-</div>
+                            <div class="comparison-label">Recall@5*</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #666; margin-top: 1rem;">
+                        * Advanced metrics (Recall@k, MAP, NDCG@k) require ground truth data for calculation
+                    </p>
+                `;
+            } else {
+                displayElement.innerHTML = '<div class="no-data-message">No recent recommendation data available</div>';
+            }
+        }
+
+        // Activity logs - ИСПРАВЛЕНО
+        async function refreshLogs() {
+            const container = document.getElementById('logsContainer');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            try {
+                const data = await apiCall('/api/evaluation/logs');
+                
+                if (data.status === 'demo_mode') {
+                    container.innerHTML = loadDemoLogs();
+                    return;
+                }
+                
+                const logs = data.logs || {};
+                let logsHtml = '';
+                
+                // Display search logs
+                const searchLogs = logs.search_logs || [];
+                if (searchLogs.length > 0) {
+                    logsHtml += '<h4>🔍 Recent Search Queries</h4>';
+                    searchLogs.slice(-10).forEach(log => {  // Показываем последние 10
+                        logsHtml += `
+                            <div class="log-entry">
+                                <div class="timestamp">⏰ ${new Date(log.timestamp).toLocaleString()}</div>
+                                <div class="query">🔍 "${log.query}"</div>
+                                <div class="stats">
+                                    <span>📊 ${log.results_count} results</span>
+                                    <span>⚡ ${formatTime(log.response_time)}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                
+                // Display recommendation logs
+                const recLogs = logs.recommendation_logs || [];
+                if (recLogs.length > 0) {
+                    logsHtml += '<h4>💡 Recent Recommendations</h4>';
+                    recLogs.slice(-10).forEach(log => {  // Показываем последние 10
+                        logsHtml += `
+                            <div class="log-entry">
+                                <div class="timestamp">⏰ ${new Date(log.timestamp).toLocaleString()}</div>
+                                <div class="query">💡 Recommendations for article #${log.base_article || log.article_index} (${log.type || log.recommendation_type || 'unknown'})</div>
+                                <div class="stats">
+                                    <span>📊 ${log.recommendations_count || (log.recommendations ? log.recommendations.length : 0)} recommendations</span>
+                                    <span>⚡ ${formatTime(log.response_time)}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                
+                if (logsHtml === '') {
+                    logsHtml = '<p>No activity logs available yet. Start using the system to generate logs!</p>';
+                }
+                
+                container.innerHTML = logsHtml;
+                
+            } catch (error) {
+                console.error('Failed to refresh logs:', error);
+                container.innerHTML = '<p style="color: red;">Failed to load logs. Please try again.</p>';
+            }
+        }
+
+        // Generate evaluation report - ИСПРАВЛЕНО
+        async function generateReport() {
+            const reportContainer = document.getElementById('evaluationReport');
+            reportContainer.innerHTML = '<div class="loading-spinner"></div>';
+            
+            try {
+                const data = await apiCall('/api/evaluation/report');
+                
+                if (data.status === 'demo_mode') {
+                    reportContainer.innerHTML = loadDemoReport();
+                    return;
+                }
+                
+                const report = data.report || {};
+                
+                let reportHtml = `
+                    <div class="metric-comparison">
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatTime(report.system_performance?.search_performance?.avg_response_time)}</div>
+                            <div class="comparison-label">Avg Search Time</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatTime(report.system_performance?.recommendation_performance?.avg_response_time)}</div>
+                            <div class="comparison-label">Avg Rec Time</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatNumber(report.user_satisfaction?.overall_satisfaction || 0)}/5</div>
+                            <div class="comparison-label">User Satisfaction</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-value">${formatNumber(report.recommendation_quality?.avg_similarity_score || 0)}</div>
+                            <div class="comparison-label">Avg Similarity</div>
+                        </div>
+                    </div>
+                `;
+                
+                if (report.search_quality) {
+                    reportHtml += `
+                        <h4>🎯 Search Quality Metrics</h4>
+                        <div class="metric-comparison">
+                            <div class="comparison-item">
+                                <div class="comparison-value">${formatNumber(report.search_quality.precision_at_5 || 0)}</div>
+                                <div class="comparison-label">Precision@5</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value">${formatNumber(report.search_quality.precision_at_10 || 0)}</div>
+                                <div class="comparison-label">Precision@10</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value">${formatNumber(report.search_quality.mean_average_precision || 0)}</div>
+                                <div class="comparison-label">MAP</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-value">${formatNumber(report.search_quality.ndcg_at_10 || 0)}</div>
+                                <div class="comparison-label">NDCG@10</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                reportHtml += `
+                    <div class="log-entry">
+                        <div class="timestamp">📅 Report generated: ${new Date(report.timestamp || Date.now()).toLocaleString()}</div>
+                        <div class="stats">
+                            <span>🔍 Total Searches: ${report.system_performance?.search_performance?.total_searches || 0}</span>
+                            <span>💡 Total Recommendations: ${report.system_performance?.recommendation_performance?.total_recommendations || 0}</span>
+                            <span>👥 Active Users: ${report.user_satisfaction?.active_users || 0}</span>
+                            <span>📝 Feedback Count: ${report.user_satisfaction?.total_feedback_count || 0}</span>
+                        </div>
+                    </div>
+                `;
+                
+                reportContainer.innerHTML = reportHtml;
+                
+            } catch (error) {
+                console.error('Failed to generate report:', error);
+                reportContainer.innerHTML = '<p style="color: red;">Failed to generate report. Please try again.</p>';
+            }
+        }
+
+        // Demo data functions
+        function loadDemoCoreMetrics() {
+            document.getElementById('searchAvgTime').textContent = '0.150s';
+            document.getElementById('recAvgTime').textContent = '0.080s';
+            document.getElementById('totalSearches').textContent = '10';
+            document.getElementById('totalRecs').textContent = '5';
+            document.getElementById('avgResponseTime').textContent = '0.115s';
+            
+            // Demo current query display
+            document.getElementById('currentQueryDisplay').innerHTML = `
+                <div class="query-display">
+                    <div class="query-text">Query: "politics"</div>
+                    <div class="query-timestamp">Executed: ${new Date().toLocaleString()}</div>
+                </div>
+                <div class="metric-comparison">
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.150s</div>
+                        <div class="comparison-label">Response Time</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">2</div>
+                        <div class="comparison-label">Results Found</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.850</div>
+                        <div class="comparison-label">Max Similarity</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.720</div>
+                        <div class="comparison-label">Avg Similarity</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadDemoRecommendationMetrics() {
+            document.getElementById('avgRecall5').textContent = '0.65';
+            document.getElementById('avgRecall10').textContent = '0.78';
+            document.getElementById('avgMAP').textContent = '0.72';
+            document.getElementById('avgNDCG5').textContent = '0.68';
+            document.getElementById('avgNDCG10').textContent = '0.74';
+            document.getElementById('avgSimilarity').textContent = '0.75';
+            
+            // Demo current recommendation display
+            document.getElementById('currentRecDisplay').innerHTML = `
+                <div class="query-display">
+                    <div class="query-text">Recommendation for Article #0 (article_based_with_history)</div>
+                    <div class="query-timestamp">Generated: ${new Date().toLocaleString()}</div>
+                </div>
+                <div class="metric-comparison">
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.080s</div>
+                        <div class="comparison-label">Response Time</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">2</div>
+                        <div class="comparison-label">Recommendations</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.780</div>
+                        <div class="comparison-label">Avg Similarity</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.850</div>
+                        <div class="comparison-label">Max Similarity</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.710</div>
+                        <div class="comparison-label">Min Similarity</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">-</div>
+                        <div class="comparison-label">Recall@5*</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 1rem;">
+                    * Advanced metrics (Recall@k, MAP, NDCG@k) require ground truth data for calculation
+                </p>
+            `;
+        }
+
+        function loadDemoLogs() {
+            return `
+                <h4>🔍 Demo Search Logs</h4>
+                <div class="log-entry">
+                    <div class="timestamp">⏰ ${new Date().toLocaleString()}</div>
+                    <div class="query">🔍 "politics"</div>
+                    <div class="stats">
+                        <span>📊 2 results</span>
+                        <span>⚡ 0.150s</span>
+                    </div>
+                </div>
+                <h4>💡 Demo Recommendation Logs</h4>
+                <div class="log-entry">
+                    <div class="timestamp">⏰ ${new Date().toLocaleString()}</div>
+                    <div class="query">💡 Recommendations for article #0 (article_based_with_history)</div>
+                    <div class="stats">
+                        <span>📊 2 recommendations</span>
+                        <span>⚡ 0.080s</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadDemoReport() {
+            return `
+                <div class="metric-comparison">
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.150s</div>
+                        <div class="comparison-label">Avg Search Time</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.080s</div>
+                        <div class="comparison-label">Avg Rec Time</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">4.2/5</div>
+                        <div class="comparison-label">User Satisfaction</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="comparison-value">0.75</div>
+                        <div class="comparison-label">Avg Similarity</div>
+                    </div>
+                </div>
+                <div class="log-entry">
+                    <div class="timestamp">📅 Report generated: ${new Date().toLocaleString()} (Demo Mode)</div>
+                    <div class="stats">
+                        <span>🔍 Total Searches: 10</span>
+                        <span>💡 Total Recommendations: 5</span>
+                        <span>👥 Active Users: 0</span>
+                        <span>📝 Feedback Count: 0</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize dashboard
+        async function initializeDashboard() {
+            console.log('Initializing evaluation dashboard...');
+            
+            // Load system status first
+            await loadSystemStatus();
+            
+            // Load initial metrics
+            await refreshCoreMetrics();
+            
+            // Generate initial report
+            await generateReport();
+            
+            console.log('Dashboard initialized successfully');
+        }
+
+        // Auto-refresh every 30 seconds
+        setInterval(async () => {
+            if (systemStatus === 'ready') {
+                await refreshCoreMetrics();
+                await refreshRecommendationMetrics();
+            }
+        }, 30000);
+
+        // Initialize when page loads
+        window.addEventListener('load', initializeDashboard);
+    </script>
+</body>
+</html>
